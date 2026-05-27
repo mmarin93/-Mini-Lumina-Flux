@@ -377,10 +377,15 @@ HTML_GALLERY = """
         .live-pulse { width: 8px; height: 8px; background-color: #ef4444; border-radius: 50%; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
         
-        .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; }
-        .btn-page { padding: 0.5rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-weight: 500; transition: all 0.2s; font-size: 0.9rem; }
-        .btn-page:hover { background: #f1f5f9; }
-        .page-info { font-size: 0.9rem; color: var(--muted); }
+        /* Diseño Profesional de Paginación */
+        .pagination { display: flex; justify-content: center; align-items: center; gap: 0.6rem; margin-top: 3.5rem; flex-wrap: wrap; }
+        .page-numbers { display: flex; align-items: center; gap: 0.2rem; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .btn-page { display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); font-weight: 500; transition: all 0.2s; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .btn-page:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+        .num-page { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 500; transition: all 0.2s; font-size: 0.95rem; border: 1px solid transparent; }
+        .num-page:hover:not(.active):not(.dots) { background: #f1f5f9; color: var(--text); }
+        .num-page.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 600; cursor: default; }
+        .num-page.dots { min-width: 24px; color: var(--muted); cursor: default; background: transparent; }
     </style>
 </head>
 <body>
@@ -412,11 +417,27 @@ HTML_GALLERY = """
         {% if total_pages > 1 %}
         <div class="pagination">
             {% if current_page > 1 %}
-                <a href="?page={{ current_page - 1 }}" class="btn-page">Anterior</a>
+                <a href="?page={{ current_page - 1 }}" class="btn-page">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Anterior
+                </a>
             {% endif %}
-            <span class="page-info">Página {{ current_page }} de {{ total_pages }}</span>
+
+            <div class="page-numbers">
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == current_page %}
+                        <span class="num-page active">{{ p }}</span>
+                    {% elif p == 1 or p == total_pages or (p >= current_page - 2 and p <= current_page + 2) %}
+                        <a href="?page={{ p }}" class="num-page">{{ p }}</a>
+                    {% elif p == current_page - 3 or p == current_page + 3 %}
+                        <span class="num-page dots">...</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
             {% if current_page < total_pages %}
-                <a href="?page={{ current_page + 1 }}" class="btn-page">Siguiente</a>
+                <a href="?page={{ current_page + 1 }}" class="btn-page">
+                    Siguiente <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
             {% endif %}
         </div>
         {% endif %}
