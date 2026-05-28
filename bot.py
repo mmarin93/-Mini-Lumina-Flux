@@ -51,6 +51,7 @@ HTML_LOGIN = """
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso Restringido | Vault</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'%3E%3C/rect%3E%3Cline x1='7' y1='2' x2='7' y2='22'%3E%3C/line%3E%3Cline x1='17' y1='2' x2='17' y2='22'%3E%3C/line%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cline x1='2' y1='7' x2='7' y2='7'%3E%3C/line%3E%3Cline x1='2' y1='17' x2='7' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='17' x2='22' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='7' x2='22' y2='7'%3E%3C/line%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body { background: #f8fafc; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #0f172a; }
@@ -88,7 +89,8 @@ HTML_ADMIN = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | {{ config.get('titulo_pagina', 'Vault') }}</title>
+    <title>Admin | Vault</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'%3E%3C/rect%3E%3Cline x1='7' y1='2' x2='7' y2='22'%3E%3C/line%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cline x1='2' y1='7' x2='7' y2='7'%3E%3C/line%3E%3Cline x1='2' y1='17' x2='7' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='17' x2='22' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='7' x2='22' y2='7'%3E%3C/line%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background: #f8fafc; padding: 2rem; color: #0f172a; margin: 0; }
@@ -116,7 +118,7 @@ HTML_ADMIN = """
         th { font-weight: 600; color: #64748b; font-size: 0.9rem; }
         img { border-radius: 6px; width: 120px; aspect-ratio: 16/9; object-fit: cover; border: 1px solid #e2e8f0; }
         .form-row { display: flex; gap: 8px; align-items: center; }
-        input[type="number"], input[type="text"], textarea { font-family: inherit; }
+        input[type="number"] { width: 60px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; font-family: inherit; }
         button { background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; font-family: inherit; transition: background 0.2s; }
         button:hover { background: #1d4ed8; }
         
@@ -153,7 +155,7 @@ HTML_ADMIN = """
 </head>
 <body>
     <div class="nav-admin">
-        <a href="/" class="btn-logout" style="margin-right: auto; background: #eff6ff; color: #2563eb; border-color: #bfdbfe;">Volver a Inicio</a>
+        <a href="/" class="btn-logout" style="margin-right: auto; background: #eff6ff; color: #2563eb; border-color: #bfdbfe;">Volver</a>
         <a href="/logout" class="btn-logout">Cerrar Sesión</a>
     </div>
     <div class="container">
@@ -165,7 +167,6 @@ HTML_ADMIN = """
         </div>
 
         <div id="gestor" class="tab-content active">
-            
             <div class="config-card">
                 <div>
                     <div class="config-title">Controles Globales de Visibilidad</div>
@@ -183,34 +184,13 @@ HTML_ADMIN = """
                 </div>
             </div>
 
-            <div class="config-card" style="background: white; flex-direction: column; align-items: stretch;">
-                <div style="margin-bottom: 1rem;">
-                    <div class="config-title" style="color: #0f172a;">Personalización de Identidad y Paginación</div>
+            <div class="config-card" style="background: white;">
+                <div>
+                    <div class="config-title" style="color: #0f172a;">Paginación del Catálogo</div>
                 </div>
-                <form action="/admin/config" method="POST" style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-                    
-                    <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label style="font-size: 0.85rem; font-weight: 500; color: #475569;">Título de Pestaña (Navegador):</label>
-                        <input type="text" name="titulo_pestana" value="{{ config.get('titulo_pestana', '') }}" placeholder="Ej: Catálogo | Vault" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box;">
-                    </div>
-                    
-                    <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label style="font-size: 0.85rem; font-weight: 500; color: #475569;">Título Principal de la Página:</label>
-                        <input type="text" name="titulo_pagina" value="{{ config.get('titulo_pagina', '') }}" placeholder="Ej: Lumina Vault" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box;">
-                    </div>
-                    
-                    <div style="display: flex; flex-direction: column; gap: 4px;">
-                        <label style="font-size: 0.85rem; font-weight: 500; color: #475569;">Logo (Pega el código SVG completo o un link de imagen http://...):</label>
-                        <textarea name="logo" rows="3" placeholder="<svg... o https://..." style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box; resize: vertical;">{{ config.get('logo', '') }}</textarea>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; margin-top: 8px; padding-top: 12px; flex-wrap: wrap; gap: 1rem;">
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <label style="font-size: 0.85rem; font-weight: 500; color: #475569;">Videos por página:</label>
-                            <input type="number" name="per_page" value="{{ config.get('per_page', 12) }}" min="1" max="100" style="width: 70px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px;">
-                        </div>
-                        <button type="submit">Guardar Cambios</button>
-                    </div>
+                <form action="/admin/config" method="POST" class="form-row">
+                    <input type="number" name="per_page" value="{{ config.per_page }}" min="1" max="100" style="width: 80px;">
+                    <button type="submit">Guardar</button>
                 </form>
             </div>
 
@@ -353,16 +333,23 @@ HTML_GALLERY = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config.get('titulo_pestana', 'Catálogo | Vault') }}</title>
+    <title>Catálogo | Vault</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'%3E%3C/rect%3E%3Cline x1='7' y1='2' x2='7' y2='22'%3E%3C/line%3E%3Cline x1='17' y1='2' x2='17' y2='22'%3E%3C/line%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cline x1='2' y1='7' x2='7' y2='7'%3E%3C/line%3E%3Cline x1='2' y1='17' x2='7' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='17' x2='22' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='7' x2='22' y2='7'%3E%3C/line%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #2563eb; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
         body { background-color: var(--bg); color: var(--text); padding-bottom: 3rem; -webkit-font-smoothing: antialiased; }
-        header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1.2rem 2rem; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
-        
+        header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1.2rem 2rem; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
         .logo { font-size: 1.2rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; text-decoration: none; transition: opacity 0.2s; }
         .logo:hover { opacity: 0.8; }
+        
+        /* Estilos del Buscador Integrado */
+        .search-form { display: flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 15px; }
+        .search-input { padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; transition: border-color 0.2s; width: 250px; background: #f8fafc; }
+        .search-input:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .search-btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+        .search-btn:hover { background: #1d4ed8; }
         
         .badge { background: #eff6ff; color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid #bfdbfe; }
         .container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
@@ -381,31 +368,38 @@ HTML_GALLERY = """
         .live-pulse { width: 8px; height: 8px; background-color: #ef4444; border-radius: 50%; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
         
-        .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; }
-        .btn-page { padding: 0.5rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-weight: 500; transition: all 0.2s; font-size: 0.9rem; }
-        .btn-page:hover { background: #f1f5f9; }
-        .page-info { font-size: 0.9rem; color: var(--muted); }
+        .pagination { display: flex; justify-content: center; align-items: center; gap: 0.6rem; margin-top: 3.5rem; flex-wrap: wrap; }
+        .page-numbers { display: flex; align-items: center; gap: 0.2rem; background: var(--card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .btn-page { display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); font-weight: 500; transition: all 0.2s; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .btn-page:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+        .num-page { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 500; transition: all 0.2s; font-size: 0.95rem; border: 1px solid transparent; }
+        .num-page:hover:not(.active):not(.dots) { background: #f1f5f9; color: var(--text); }
+        .num-page.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; font-weight: 600; cursor: default; }
+        .num-page.dots { min-width: 24px; color: var(--muted); cursor: default; background: transparent; }
+
+        @media (max-width: 600px) {
+            .search-form { margin-left: 0; margin-right: 0; width: 100%; order: 3; }
+            .search-input { flex-grow: 1; }
+        }
     </style>
 </head>
 <body>
     <header>
         <a href="/" class="logo">
-            {% set logo_val = config.get('logo', '') %}
-            {% if logo_val %}
-                {% if logo_val.startswith('<svg') %}
-                    {{ logo_val | safe }}
-                {% else %}
-                    <img src="{{ logo_val }}" alt="Logo" style="height: 24px; max-width: 100px; object-fit: contain;">
-                {% endif %}
-            {% else %}
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-            {% endif %}
-            {{ config.get('titulo_pagina', 'Lumina Vault') }}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg> Lumina Vault
         </a>
+
+        <form action="/" method="GET" class="search-form">
+            <input type="text" name="q" class="search-input" placeholder="Buscar capítulo o título..." value="{{ request.args.get('q', '') }}">
+            <button type="submit" class="search-btn">Buscar</button>
+        </form>
+
         <div class="badge">Conexión Segura</div>
     </header>
+
     <div class="container">
         <h1 class="section-title">Tu Bóveda Multimedia</h1>
+        
         <div class="grid">
             {% for video in videos %}
             {% set v_id = video.ID_Video|string %}
@@ -424,15 +418,39 @@ HTML_GALLERY = """
             </a>
             {% endfor %}
         </div>
+
+        {% if videos|length == 0 %}
+        <div style="text-align: center; padding: 4rem 1rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; margin-top: 2rem;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 1rem;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <h3 style="margin-bottom: 0.5rem; color: var(--text);">No se encontraron resultados</h3>
+            <p>Intenta buscar usando otras palabras clave.</p>
+        </div>
+        {% endif %}
         
         {% if total_pages > 1 %}
         <div class="pagination">
             {% if current_page > 1 %}
-                <a href="?page={{ current_page - 1 }}" class="btn-page">Anterior</a>
+                <a href="?{% if request.args.get('q') %}q={{ request.args.get('q') }}&{% endif %}page={{ current_page - 1 }}" class="btn-page">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Anterior
+                </a>
             {% endif %}
-            <span class="page-info">Página {{ current_page }} de {{ total_pages }}</span>
+
+            <div class="page-numbers">
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == current_page %}
+                        <span class="num-page active">{{ p }}</span>
+                    {% elif p == 1 or p == total_pages or (p >= current_page - 2 and p <= current_page + 2) %}
+                        <a href="?{% if request.args.get('q') %}q={{ request.args.get('q') }}&{% endif %}page={{ p }}" class="num-page">{{ p }}</a>
+                    {% elif p == current_page - 3 or p == current_page + 3 %}
+                        <span class="num-page dots">...</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
             {% if current_page < total_pages %}
-                <a href="?page={{ current_page + 1 }}" class="btn-page">Siguiente</a>
+                <a href="?{% if request.args.get('q') %}q={{ request.args.get('q') }}&{% endif %}page={{ current_page + 1 }}" class="btn-page">
+                    Siguiente <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
             {% endif %}
         </div>
         {% endif %}
@@ -447,7 +465,8 @@ HTML_PLAYER = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ video.Titulo }} | {{ config.get('titulo_pestana', 'Vault') }}</title>
+    <title>Reproduciendo: {{ video.Titulo }}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'%3E%3C/rect%3E%3Cline x1='7' y1='2' x2='7' y2='22'%3E%3C/line%3E%3Cline x1='17' y1='2' x2='17' y2='22'%3E%3C/line%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cline x1='2' y1='7' x2='7' y2='7'%3E%3C/line%3E%3Cline x1='2' y1='17' x2='7' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='17' x2='22' y2='17'%3E%3C/line%3E%3Cline x1='17' y1='7' x2='22' y2='7'%3E%3C/line%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --border: #e2e8f0; }
@@ -631,6 +650,12 @@ def index():
         config = data_json.get('config', {})
         
         all_videos.reverse()
+
+        # INTEGRACIÓN: Lógica del Buscador
+        query = request.args.get('q', '').strip().lower()
+        if query:
+            all_videos = [v for v in all_videos if query in v.get('Titulo', '').lower()]
+
         per_page = config.get('per_page', 12)
         page = request.args.get('page', 1, type=int)
         
@@ -728,18 +753,7 @@ def api_toggle():
 @requires_auth
 def admin_update_config():
     new_per_page = int(request.form.get('per_page', 12))
-    titulo_pestana = request.form.get('titulo_pestana', '')
-    titulo_pagina = request.form.get('titulo_pagina', '')
-    logo = request.form.get('logo', '')
-    
-    payload = {
-        "action": "update_config", 
-        "per_page": new_per_page,
-        "titulo_pestana": titulo_pestana,
-        "titulo_pagina": titulo_pagina,
-        "logo": logo
-    }
-    requests.post(SHEET_URL, json=payload)
+    requests.post(SHEET_URL, json={"action": "update_config", "per_page": new_per_page})
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/update', methods=['POST'])
@@ -767,7 +781,7 @@ def run_web_server():
 threading.Thread(target=run_web_server, daemon=True).start()
 
 # ==========================================
-# LÓGICA DEL BOT DE TELEGRAM
+# LÓGICA DEL BOT DE TELEGRAM (CÓDIGO ORIGINAL INTACTO)
 # ==========================================
 def send_main_menu(chat_id, text="Panel de Control del Catálogo:"):
     markup = InlineKeyboardMarkup(row_width=1)
